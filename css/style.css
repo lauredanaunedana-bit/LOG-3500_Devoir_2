@@ -1,12 +1,12 @@
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    --card-bg: rgba(255, 255, 255, 0.9);
-    --text-main: #1e293b;
-    --text-muted: #64748b;
+    --primary-color: #7aa6d8;
+    --primary-hover: #5f8fc6;
+    --bg-gradient: linear-gradient(135deg, #f7fbff 0%, #edf4ff 45%, #f2ebff 100%);
+    --card-bg: rgba(255, 255, 255, 0.82);
+    --text-main: #3f536c;
+    --text-muted: #6d7b8c;
     --error-color: #dc2626;
-    --radius: 16px;
+    --radius: 22px;
     --transition: all 0.3s ease;
 }
 
@@ -17,12 +17,15 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--bg-gradient);
-    color: var(--text-main);
+    background: var(--bg-gradient) !important;
+    background-size: 200% 200% !important;
+    animation: gradientAnimation 15s ease infinite !important;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    color: var(--text-main);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
 }
 
 .sr-only {
@@ -37,13 +40,14 @@ body {
 }
 
 header {
-    background-color: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(10px);
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 28px rgba(102, 126, 234, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .logo-container {
@@ -79,7 +83,7 @@ main {
     max-width: 800px;
     width: 100%;
     margin: 2rem auto;
-    padding: 0 1rem;
+    padding: 0 1rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -89,7 +93,9 @@ main {
     background: var(--card-bg);
     padding: 1.5rem;
     border-radius: var(--radius);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 16px 40px rgba(129, 146, 179, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
 }
 
 .input-group {
@@ -99,12 +105,13 @@ main {
 
 #city-input {
     flex: 1;
-    padding: 0.75rem 1rem;
-    border: 2px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
     font-size: 1rem;
     outline: none;
     transition: var(--transition);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 #city-input:focus {
@@ -117,19 +124,21 @@ main {
 }
 
 #weather-form button {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #8ec5ff);
     color: white;
     border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
+    box-shadow: 0 8px 18px rgba(122, 166, 216, 0.2);
 }
 
 #weather-form button:hover {
-    background-color: var(--primary-hover);
+    background: linear-gradient(135deg, var(--primary-hover), #6aa7e8);
+    transform: translateY(-1px);
 }
 
 .error-message {
@@ -152,8 +161,10 @@ main {
     background: var(--card-bg);
     border-radius: var(--radius);
     padding: 2.5rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 16px 40px rgba(129, 146, 179, 0.14);
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
 }
 
 .card-header h2 {
@@ -183,7 +194,8 @@ main {
 .temp-display {
     font-size: 4.5rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3e80b8;
+    letter-spacing: -0.03em;
 }
 
 .temp-display .unit {
@@ -254,6 +266,12 @@ main {
     to { transform: rotate(360deg); }
 }
 
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 .hidden {
     display: none !important;
 }
@@ -263,8 +281,9 @@ footer {
     padding: 1.5rem;
     color: var(--text-muted);
     font-size: 0.875rem;
-    background-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     margin-top: auto;
+    backdrop-filter: blur(8px);
 }
 
 @media (max-width: 600px) {
